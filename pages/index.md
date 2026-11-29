@@ -13,8 +13,8 @@ permalink: /
 I'm a PhD student at [Centre for Quantum Technologies (CQT)](https://quantumlah.org), National University of Singapore (NUS).
 I'm honoured to be advised by [Prof. Divesh Aggarwal](https://sites.google.com/site/diveshhomepage/).
 
-I study how geometric and probabilistic structure shapes computation, and how that can guide better algorithms and sharper limits. Lately I have focused on Lattices and high-dimensional geometry, where I've designed faster randomized algorithms for shortest and closest vector problems, worked on quantum algorithms for linear regression, and studied the fine-grained hardness of lattice problems.
-I am particularly interested in where these tools matter in practice, including cryptography, cryptanalysis, optimisation, and trustworthy machine learning. 
+I am interested in understanding how probabilistic and geometric structures shape computation, and how this can guide better algorithms and hardness results. Lately I have focused on Lattices and high-dimensional geometry. I've designed faster randomized algorithms for the shortest and the closest vector problem, worked on quantum algorithms for regularized linear regression, and studied complexity of lattice problems.
+I am particularly interested in understanding where these tools matter in practice, including in cryptography, cryptanalysis, optimisation, and trustworthy machine learning. 
 
 Previously I've worked on distributed databases for financial trading at Goldman Sachs.
 More broadly, I enjoy exploring connections between mathematics, computer science, and physics.

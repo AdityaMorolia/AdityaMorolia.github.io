@@ -114,7 +114,7 @@
 }
 
 \newcommand{\resumeTalkHeading}[3]{
-  \item {\small\textbf{#2} --- #1 \hfill #3}
+  \item {\small\textbf{#2}\IfBlankF{#1}{ --- #1} \hfill #3}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -275,36 +275,54 @@
   \resumeSubHeadingListEnd
 
 
-%-----------PROJECTS-----------
-
-\section{Selected Projects}
+%-----------Talks-----------
+\section{Selected Talks, Seminars and Workshops}
   \begin{itemize}[leftmargin=0.15in, itemsep=3pt, parsep=0pt, topsep=3pt, partopsep=0pt]\small
 
-    \resumeProjectHeading
-      {\textbf{Distributed MapReduce} (C++, Boost, MPI)}{Worker-failure handling and load balancing. \href{https://github.com/AdityaMorolia/MapReduce}{GitHub}}
+  \resumeTalkHeading
+    {}{I am invited to the \href{https://www.dagstuhl.de/de/seminars/seminar-calendar/seminar-details/27441}{Dagstuhl Seminar 27441} on Quantum Cryptanalysis.}{Nov 2027}
 
-    \resumeProjectHeading
-      {\textbf{C- - Compiler} (C++, Antlr)}{Compiler for a toy language inspired by C and Decaf. \href{https://github.com/AdityaMorolia/C--Compiler}{GitHub}}
+  \resumeTalkHeading
+    {Talk on Faster Provable Lattice Sieving with Spherical Codes (\href{https://eprint.iacr.org/2026/2388}{Paper})}{Expanding Frontiers of Cryptography: Assumptions \& Applications, IIT Madras}{Nov 2026}
 
-    \resumeProjectHeading
-      {\textbf{C Shell} (C, Linux)}{Toy shell. \href{https://github.com/AdityaMorolia/C-Shell}{GitHub}}
+  \resumeTalkHeading
+    {Learning Quantum Hamiltonians from Ground States}{School of Computing, NUS}{Oct 2026}
 
-    \resumeProjectHeading
-      {\textbf{Graph Neural Network} (PyTorch, Cirq)}{\href{https://arxiv.org/abs/1902.08570}{ParticleNet} for particle data classification. \href{https://github.com/AdityaMorolia/qml-for-hep}{GitHub}}
+  \resumeTalkHeading{Quantum Monte Carlo Methods, Simplified}{School of Computing, NUS}{Oct 2026}
 
-    \resumeProjectHeading
-      {\textbf{QSim} (TypeScript, CSS, SVG, Vite)}{Offline circuit simulator, puzzles and synchronized displays. \href{https://github.com/AdityaMorolia/QSim}{GitHub}}
 
-    \resumeProjectHeading
-      {\textbf{Lattice Visualizer} (TypeScript, Canvas, Vite)}{Lattices are beautiful mathematical objects. Let's try to see them! \href{https://github.com/AdityaMorolia/lattice-viz}{GitHub}}
+  \resumeTalkHeading
+    {Is there a Johnson-Lindenstrauss lemma for the $\ell_1$ metric?}{NUS Group Seminar}{Oct 2026}
 
-    \resumeProjectHeading
-      {\textbf{Automated Bidding Agent} (Java)}{Budget-constrained bidding for targeted ad space.}
+  \resumeTalkHeading
+    {Pseudorandom Error-Correcting Codes}{NUS Group Seminar}{May 2026}
 
-    \resumeProjectHeading
-      {\textbf{Molecular Dynamics Simulation} (Python)}{MCMC with periodic boundaries and minimum-image convention.}
+  \resumeTalkHeading
+    {LoRA+: Efficient Low Rank Adaptation of Large Models (\href{https://adityamorolia.github.io/assets/slides/LoRA+.pdf}{Slides})}{NUS}{Apr 2026}
+
+  \resumeTalkHeading
+    {Gaussian Boson Sampling (\href{https://adityamorolia.github.io/assets/slides/GBS.pdf}{Slides})}{CQT, NUS}{Mar 2026}
+
+  % \resumeTalkHeading
+  %   {Quantum Algorithms for Regularized Least Squares (\href{https://quantum-journal.org/papers/q-2023-04-27-988/}{Paper})}{CQT CS Seminars}{Nov 2023}
+
+  \resumeTalkHeading
+    {Quantum Signal Processing and Applications to Linear Systems (\href{https://quantum-journal.org/papers/q-2023-04-27-988/}{Paper})}{Singapore QML Seminars}{Nov 2023}
+
+  \resumeTalkHeading
+    {Quantum Computing for Software Engineers}{Goldman Sachs, India Developers' Exchange}{Mar 2023}
+
+  \resumeTalkHeading
+  {Quantum Approximate Counting}
+  {IIIT Hyderabad Theory Group}
+  {Aug 2020}
+\par\vspace{1pt}
+{\footnotesize\itshape\noindent
+Started the Theory Reading Group's initiative ``Seminar Saturdays''
+with a this talk.\par}
 
   \resumeSubHeadingListEnd
+
 
 \section{Teaching And Mentorship}
 
@@ -359,51 +377,36 @@
 
 
 
-%-----------Talks-----------
-\section{Selected Talks}
+%-----------PROJECTS-----------
+
+\section{Selected Projects}
   \begin{itemize}[leftmargin=0.15in, itemsep=3pt, parsep=0pt, topsep=3pt, partopsep=0pt]\small
 
-  \resumeTalkHeading
-    {Faster Provable Lattice Sieving with Spherical Codes (\href{https://eprint.iacr.org/2026/2388}{Paper})}{Expanding Frontiers of Cryptography: Assumptions \& Applications, IIT Madras}{Nov 2026}
+    \resumeProjectHeading
+      {\textbf{Distributed MapReduce} (C++, Boost, MPI)}{Worker-failure handling and load balancing. \href{https://github.com/AdityaMorolia/MapReduce}{GitHub}}
 
-  \resumeTalkHeading
-    {Learning Quantum Hamiltonians from Ground States}{School of Computing, NUS}{Oct 2026}
+    \resumeProjectHeading
+      {\textbf{C- - Compiler} (C++, Antlr)}{Compiler for a toy language inspired by C and Decaf. \href{https://github.com/AdityaMorolia/C--Compiler}{GitHub}}
 
-  \resumeTalkHeading{Quantum Monte Carlo Methods, Simplified}{School of Computing, NUS}{Oct 2026}
+    \resumeProjectHeading
+      {\textbf{C Shell} (C, Linux)}{Toy shell. \href{https://github.com/AdityaMorolia/C-Shell}{GitHub}}
 
+    \resumeProjectHeading
+      {\textbf{Graph Neural Network} (PyTorch, Cirq)}{\href{https://arxiv.org/abs/1902.08570}{ParticleNet} for particle data classification. \href{https://github.com/AdityaMorolia/qml-for-hep}{GitHub}}
 
-  \resumeTalkHeading
-    {Is there a Johnson-Lindenstrauss lemma for the $\ell_1$ metric?}{NUS Group Seminar}{Oct 2026}
+    \resumeProjectHeading
+      {\textbf{QSim} (TypeScript, CSS, SVG, Vite)}{Offline circuit simulator, puzzles and synchronized displays. \href{https://github.com/AdityaMorolia/QSim}{GitHub}}
 
-  \resumeTalkHeading
-    {Pseudorandom Error-Correcting Codes}{NUS Group Seminar}{May 2026}
+    \resumeProjectHeading
+      {\textbf{Lattice Visualizer} (TypeScript, Canvas, Vite)}{Lattices are beautiful mathematical objects. Let's try to see them! \href{https://github.com/AdityaMorolia/lattice-viz}{GitHub}}
 
-  \resumeTalkHeading
-    {LoRA+: Efficient Low Rank Adaptation of Large Models (\href{https://adityamorolia.github.io/assets/slides/LoRA+.pdf}{Slides})}{NUS}{Apr 2026}
+    \resumeProjectHeading
+      {\textbf{Automated Bidding Agent} (Java)}{Budget-constrained bidding for targeted ad space.}
 
-  \resumeTalkHeading
-    {Gaussian Boson Sampling (\href{https://adityamorolia.github.io/assets/slides/GBS.pdf}{Slides})}{CQT, NUS}{Mar 2026}
-
-  \resumeTalkHeading
-    {Quantum Algorithms for Regularized Least Squares (\href{https://quantum-journal.org/papers/q-2023-04-27-988/}{Paper})}{CQT CS Seminars}{Nov 2023}
-
-  \resumeTalkHeading
-    {Quantum Signal Processing and Applications to Linear Systems (\href{https://quantum-journal.org/papers/q-2023-04-27-988/}{Paper})}{Singapore QML Seminars}{Nov 2023}
-
-  \resumeTalkHeading
-    {Quantum Computing for Software Engineers}{Goldman Sachs, India Developers' Exchange}{Mar 2023}
-
-  \resumeTalkHeading
-  {Quantum Approximate Counting}
-  {IIIT Hyderabad Theory Group}
-  {Aug 2020}
-\par\vspace{1pt}
-{\footnotesize\itshape\noindent
-Started the Theory Reading Group's initiative ``Seminar Saturdays''
-with a this talk.\par}
+    \resumeProjectHeading
+      {\textbf{Molecular Dynamics Simulation} (Python)}{MCMC with periodic boundaries and minimum-image convention.}
 
   \resumeSubHeadingListEnd
-
 
 \section{Awards and Honours}
 \vspace{8pt}
