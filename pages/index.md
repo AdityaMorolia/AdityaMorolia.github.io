@@ -13,12 +13,13 @@ permalink: /
 I'm a PhD student at [Centre for Quantum Technologies (CQT)](https://quantumlah.org), National University of Singapore (NUS).
 I'm honoured to be advised by [Prof. Divesh Aggarwal](https://sites.google.com/site/diveshhomepage/).
 
-My research interests are in computer science, particularly the design and analysis of randomized and quantum algorithms for cryptography, optimization, and learning. 
-My recent work focuses on computational lattice problems, from developing algorithms to understanding their hardness and cryptographic implications. 
-Lately, I’ve been exploring how lattice-based hardness assumptions can provide security guarantees for machine learning algorithms in the adversarial setting.
+I study how geometric and probabilistic structure shapes computation, and how that can guide better algorithms and sharper limits. Lately I have focused on Lattices and high-dimensional geometry, where I've designed faster randomized algorithms for shortest and closest vector problems, worked on quantum algorithms for linear regression, and studied the fine-grained hardness of lattice problems.
+I am particularly interested in where these tools matter in practice, including cryptography, cryptanalysis, optimisation, and trustworthy machine learning. 
+
+Previously I've worked on distributed databases for financial trading at Goldman Sachs.
 More broadly, I enjoy exploring connections between mathematics, computer science, and physics.
 
-I did a joint bachelors and masters in CS from IIIT Hyderabad, affiliated with [CSTAR, IIIT Hyderabad](http://cstar.iiit.ac.in) and [CQST, IIIT Hyderabad](https://cqst.iiit.ac.in/) where I was fortunate to be advised by Prof. [Shantanav Chakraborty](https://sites.google.com/view/shchakra) and Prof [Indranil Chakrabarty](https://sites.google.com/view/indranilchakrabarty/). Here I was working on [Quantum Algorithms](https://quantum-journal.org/papers/q-2023-04-27-988/). 
+Previously, I received B.Tech and MS in Computer Science from IIIT Hyderabad, affiliated with [CSTAR, IIIT Hyderabad](http://cstar.iiit.ac.in) and [CQST, IIIT Hyderabad](https://cqst.iiit.ac.in/) where I was fortunate to be advised by Prof. [Shantanav Chakraborty](https://sites.google.com/view/shchakra) and Prof [Indranil Chakrabarty](https://sites.google.com/view/indranilchakrabarty/). 
   </div>
 </div>
 
