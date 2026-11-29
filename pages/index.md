@@ -19,7 +19,7 @@ I am particularly interested in where these tools matter in practice, including 
 Previously I've worked on distributed databases for financial trading at Goldman Sachs.
 More broadly, I enjoy exploring connections between mathematics, computer science, and physics.
 
-Previously, I received B.Tech and MS in Computer Science from IIIT Hyderabad, affiliated with [CSTAR, IIIT Hyderabad](http://cstar.iiit.ac.in) and [CQST, IIIT Hyderabad](https://cqst.iiit.ac.in/) where I was fortunate to be advised by Prof. [Shantanav Chakraborty](https://sites.google.com/view/shchakra) and Prof [Indranil Chakrabarty](https://sites.google.com/view/indranilchakrabarty/). 
+Before this, I received B.Tech and MS in Computer Science from IIIT Hyderabad, affiliated with [CSTAR, IIIT Hyderabad](http://cstar.iiit.ac.in) and [CQST, IIIT Hyderabad](https://cqst.iiit.ac.in/) where I was fortunate to be advised by Prof. [Shantanav Chakraborty](https://sites.google.com/view/shchakra) and Prof [Indranil Chakrabarty](https://sites.google.com/view/indranilchakrabarty/). 
   </div>
 </div>
 
