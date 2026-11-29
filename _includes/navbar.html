@@ -54,8 +54,7 @@
         <a class="nav-item nav-link {{ active_status }}" href="{{ url }}">{{ html_page.title }}</a>
 
       {% endfor %}
-      {%- assign resume_url = site.url | append: site.resume_path -%}
-      <a class="nav-item nav-link" href="{{ resume_url }}"> CV </a>
+      <a class="nav-item nav-link" href="{{ site.resume_path | relative_url }}"> CV </a>
 
     </div>
   </div>

@@ -1,0 +1,413 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+% \definecolor{arsenic}{rgb}{0.23, 0.27, 0.29}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{fontawesome}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{palatino}
+
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+% Preserve the bibliography command for bibentry/hyperref compatibility.
+\makeatletter
+\let\saved@bibitem\@bibitem
+\makeatother
+\usepackage{bibentry}
+
+\usepackage[final]{hyperref}
+\hypersetup{
+          breaklinks=true,   % splits links across lines
+          colorlinks=true,   % displays links as colored text instead of blocks
+          urlcolor=BrickRed,
+        }
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+\usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\definecolor{myred}{HTML}{DC3522}
+\definecolor{gray}{HTML}{5D5D5D}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small \faCalendar\ #3} & \textit{\small \faMapMarker\ #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumePublication}[4]{
+  \item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} &  \textit{\small \faCalendar\ #3} \\
+      \small{#2} & \small #4 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeTalkHeading}[3]{
+  \item {\small\textbf{#2} --- #1 \hfill #3}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item {\small #1 --- #2}
+}
+
+\newcommand{\myitem}[2]{
+\vspace{-6pt}
+\item {#1}\hspace{8pt}{\textit{#2}}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeCompactListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=0pt, parsep=0pt, topsep=3pt, partopsep=0pt]\small}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-7pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+\begingroup
+\makeatletter
+\let\@bibitem\saved@bibitem
+\nobibliography{publications}
+\endgroup
+\bibliographystyle{unsrt}
+
+\begingroup
+\fontseries{l}\selectfont
+% \fancyhf{}
+% \fancyfoot[R]{\footnotesize \today}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Aditya Morolia} \\ \vspace{2pt}
+    % \small Theoretical Computer Scientist, Software Engineer \\ \vspace{1.5pt}
+    \small \href{mailto:morolia@u.nus.edu}{\faEnvelope\  morolia@u.nus.edu} 
+     ~ 
+    \href{https://linkedin.com/in/aditya-morolia/}{\faLinkedin\ aditya-morolia}  ~
+    \href{https://github.com/AdityaMorolia}{\faGithub\ AdityaMorolia} ~
+    \href{https://adityamorolia.github.io/}{\faChain\ Aditya Morolia}
+    ~
+    \href{https://scholar.google.com/citations?user=uwvZ1xUAAAAJ&hl=en}{\faGraduationCap\ Google Scholar}
+    \vspace{-8pt}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {B.Tech in Computer Science and MS by Research in Computational Natural Sciences}
+      {IIIT Hyderabad}
+      {July 2017--June 2023}{India}{}
+  \resumeSubHeadingListEnd
+
+\resumeSubHeadingListStart
+    \resumeSubheading
+      {PhD, Computer Science}
+      {Centre for Quantum Technologies (CQT), National University of Singapore (NUS)}
+      {August 2024--Present}{Singapore}{}
+  \resumeSubHeadingListEnd
+  \textbf{Advisors:} \href{https://sites.google.com/site/diveshhomepage/}{Divesh Aggarwal}
+  
+  \textbf{Interests:} I work on randomized and quantum algorithms for optimization, cryptography, learning, and high-dimensional geometry. I particularly enjoy designing algorithms for computationally challenging problems, especially those involving large amounts of data, where randomness can be exploited to obtain efficient solutions. 
+
+  
+%-----------PUBLICATIONS-----------
+% \vspace{-2em}
+\section{Publications}
+\begin{itemize}[nosep]
+    \item \bibentry{aggarwal2026roundspikyballssubmission} (\href{https://arxiv.org/abs/2611.32605}{arXiv})
+    \item \bibentry{AMS26} (\href{https://eprint.iacr.org/2026/2388}{eprint})
+    \item \bibentry{AGM25} (\href{https://arxiv.org/abs/2504.02695}{arXiv}; \href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2026.8}{ICALP26})
+    \item \bibentry{pqcAtt} (\href{https://eprint.iacr.org/2024/1692}{eprint}; \href{https://qctip2025.com}{QCTiP'25}; \href{https://doi.org/10.1007/978-3-032-22695-2_1}{PQCrypto'26})
+    \item \bibentry{Chakraborty2023quantumregularized} (\href{https://quantum-journal.org/papers/q-2023-04-27-988/}{Quantum Journal})
+\end{itemize}
+
+
+
+
+%-----------Research EXPERIENCE-----------
+% \vspace{-2em}
+\section{Experience}
+  \resumeSubHeadingListStart
+
+
+  \resumeSubheading
+  {Research Internship} {CIFRA, Bocconi University, Milano} {November 2025 - February 2026}{Italy}
+  \resumeItemListStart
+    \resumeItem{Visiting \href{https://sites.google.com/view/giuliomalavolta/}{Giulio Malavolta} and \href{https://www.alonrosen.net}{Alon Rosen}.}
+    \resumeItem{Algorithms for Lattice Isomorphism; Cryptography for AI Safety}
+  \resumeItemListEnd
+
+  \resumeSubheading
+  {Research Assistant} {Centre for Quantum Technologies (CQT), National University of Singapore (NUS)} {August 2023 - July 2024}{Singapore}
+  \resumeItemListStart
+      \resumeItem{\href{https://eprint.iacr.org/2024/1692}{Paper:} Quantum cryptanalysis of post-quantum lattice based schemes.}
+  \resumeItemListEnd
+  
+
+        \resumeSubheading
+      {Research Assistant}{International Institute of Information Technology (IIIT) Hyderabad}{May 2019 - June 2023}{Hyderabad, India}
+      \resumeItemListStart
+      \resumeItem{Advisors: \href{https://sites.google.com/view/shchakra}{Shantanav Chakraborty}, \href{https://sites.google.com/view/indranilchakrabarty/}{Indranil Chakrabarty}}
+      \resumeItem{\href{https://adityamorolia.github.io/assets/documents/thesis.pdf}{MS Thesis}: Quantum Algorithms for Regularized Least Squares.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+  {Mitacs Globalink Research Intern} {University of Calgary} {August 2021 - December 2021}{Calgary, Canada}
+  \resumeItemListStart
+  \resumeItem{Advisor: \href{https://profiles.ucalgary.ca/barry-sanders}{Barry C Sanders}}
+  \resumeItem{Searching for Quantum Supremacy over classical Monte Carlo methods, using Quantum Annealing}
+  \resumeItemListEnd
+
+  
+    \resumeSubheading
+      {Engineering Analyst}{Goldman Sachs}{July 2022 - July 2023}{GS Hyderabad, India}
+      \resumeItemListStart
+        \resumeItem{Worked on distributed database systems for financial trading in the SecDB team; focused on modularizing the monolithic C++ application. I was previously a summer analyst in the same team (2021).}
+    \resumeItemListEnd
+
+    \pagebreak[3]
+    \resumeSubheading
+      {Technical Staff}{AICrowd}{April 2020--July 2020}{India}
+      \resumeItemListStart
+      \resumeItem{Developed a tool to simulate user behaviour on the website to study \href{https://adityamorolia.github.io/blog/reputation-and-ranking}{ranking systems}.}
+      \resumeItemListEnd
+  
+    
+         \resumeSubheading
+      {Research Intern}{Indian School of Business (ISB), Mohali}{June 2019--August 2019}{India}
+      \resumeItemListStart
+        \resumeItem{Analyzed basketball performance against pollsters' predictions with Dr. \href{https://www.isb.edu/faculty-and-research/faculty-directory/siddharth-sharma}{Siddharth Sharma}.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+
+\section{Selected Projects}
+  \begin{itemize}[leftmargin=0.15in, itemsep=3pt, parsep=0pt, topsep=3pt, partopsep=0pt]\small
+
+    \resumeProjectHeading
+      {\textbf{Distributed MapReduce} (C++, Boost, MPI)}{Worker-failure handling and load balancing. \href{https://github.com/AdityaMorolia/MapReduce}{GitHub}}
+
+    \resumeProjectHeading
+      {\textbf{C- - Compiler} (C++, Antlr)}{Compiler for a toy language inspired by C and Decaf. \href{https://github.com/AdityaMorolia/C--Compiler}{GitHub}}
+
+    \resumeProjectHeading
+      {\textbf{C Shell} (C, Linux)}{Toy shell. \href{https://github.com/AdityaMorolia/C-Shell}{GitHub}}
+
+    \resumeProjectHeading
+      {\textbf{Graph Neural Network} (PyTorch, Cirq)}{\href{https://arxiv.org/abs/1902.08570}{ParticleNet} for particle data classification. \href{https://github.com/AdityaMorolia/qml-for-hep}{GitHub}}
+
+    \resumeProjectHeading
+      {\textbf{QSim} (TypeScript, CSS, SVG, Vite)}{Offline circuit simulator, puzzles and synchronized displays. \href{https://github.com/AdityaMorolia/QSim}{GitHub}}
+
+    \resumeProjectHeading
+      {\textbf{Lattice Visualizer} (TypeScript, Canvas, Vite)}{Lattices are beautiful mathematical objects. Let's try to see them! \href{https://github.com/AdityaMorolia/lattice-viz}{GitHub}}
+
+    \resumeProjectHeading
+      {\textbf{Automated Bidding Agent} (Java)}{Budget-constrained bidding for targeted ad space.}
+
+    \resumeProjectHeading
+      {\textbf{Molecular Dynamics Simulation} (Python)}{MCMC with periodic boundaries and minimum-image convention.}
+
+  \resumeSubHeadingListEnd
+
+\section{Teaching And Mentorship}
+
+
+  \resumeSubHeadingListStart
+  
+    \item
+      \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{Teaching Assistant} & \textbf{\small \faMapMarker\ NUS, Singapore} \\
+      \end{tabular*}\vspace{-7pt}
+      \resumeItemListStart
+        \resumeItem{\textbf{Optimization for Machine Learning}, 2026. Instructors: Patrick Rebentrost and Maciej Obremski.}
+        \resumeItem{\textbf{Quantum Computing}, 2026. Instructor: Divesh Aggarwal.}
+        \resumeItem{\textbf{Advanced Algorithms (Lattices, Integer Programming)}. Instructor: Divesh Aggarwal. \href{https://adityamorolia.github.io/assets/documents/Lattice_Notes.pdf}{lattice lecture notes}.}
+    \resumeItemListEnd
+
+    \item
+      \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{Instructor, QCamp 2026} & \textbf{\small \faMapMarker\ Centre for Quantum Technologies, Singapore} \\
+      \end{tabular*}\vspace{-7pt}
+      \resumeItemListStart
+        \resumeItem{Taught complex numbers and linear algebra to pre-university students. Built interactive TypeScript/Canvas visualizations and companion slides to explain the mathematics underlying quantum computing. \href{https://adityamorolia.github.io/math-viz/}{Interactive tools}; \href{https://adityamorolia.github.io/math-viz/slides}{Slides}; \href{https://github.com/AdityaMorolia/math-viz}{Code}}
+      \resumeItemListEnd
+
+    \item
+      \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{Teaching Assistant} & \textbf{\small \faMapMarker\ IIIT Hyderabad, India} \\
+      \end{tabular*}\vspace{-7pt}
+      \resumeItemListStart
+        \resumeItem{ \textbf{Linear Algebra}, 2020 (Undergraduate and Graduate)}
+        \resumeItem{\textbf{Introduction to Quantum Information and Computation}, 2021 (Elective)}
+        \resumeItem{\textbf{Automata Theory}, 2021 (Undergraduate)}
+        \resumeItem{\textbf{Quantum Algorithms}, 2022 (Elective)}
+    \resumeItemListEnd
+
+    \item \small\textbf{Guest Lecture for Linear Algebra Course: Applications of Linear Algebra} \enspace\textperiodcentered\enspace \faCalendar\ 2022 \hfill \textbf{\faMapMarker\ IIIT Hyderabad, India}
+
+    \item \small\textbf{Mentor, Singapore Quantum Youth Collective (\href{https://www.sqyc.org/}{SQYC})} \enspace\textperiodcentered\enspace \faCalendar\ 2026 \hfill \textbf{\faMapMarker\ Singapore}
+
+    \item \small\textbf{Mentor, Women in STEM Research (WISR)} \enspace\textperiodcentered\enspace \faCalendar\ 2023 \hfill \textbf{\faMapMarker\ Remote}
+    % Mentorship date: August 2023.
+
+  \resumeSubHeadingListEnd
+
+%-----------WORK EXPERIENCE-----------
+
+% \section{Work Experience}
+
+%   \resumeSubHeadingListStart
+  
+%   \resumeSubHeadingListEnd
+
+
+
+%-----------Talks-----------
+\section{Selected Talks}
+  \begin{itemize}[leftmargin=0.15in, itemsep=3pt, parsep=0pt, topsep=3pt, partopsep=0pt]\small
+
+  \resumeTalkHeading
+    {Faster Provable Lattice Sieving with Spherical Codes (\href{https://eprint.iacr.org/2026/2388}{Paper})}{Expanding Frontiers of Cryptography: Assumptions \& Applications, IIT Madras}{Nov 2026}
+
+  \resumeTalkHeading
+    {Learning Quantum Hamiltonians from Ground States}{School of Computing, NUS}{Oct 2026}
+
+  \resumeTalkHeading{Quantum Monte Carlo Methods, Simplified}{School of Computing, NUS}{Oct 2026}
+
+
+  \resumeTalkHeading
+    {Is there a Johnson-Lindenstrauss lemma for the $\ell_1$ metric?}{NUS Group Seminar}{Oct 2026}
+
+  \resumeTalkHeading
+    {Pseudorandom Error-Correcting Codes}{NUS Group Seminar}{May 2026}
+
+  \resumeTalkHeading
+    {LoRA+: Efficient Low Rank Adaptation of Large Models (\href{https://adityamorolia.github.io/assets/slides/LoRA+.pdf}{Slides})}{NUS}{Apr 2026}
+
+  \resumeTalkHeading
+    {Gaussian Boson Sampling (\href{https://adityamorolia.github.io/assets/slides/GBS.pdf}{Slides})}{CQT, NUS}{Mar 2026}
+
+  \resumeTalkHeading
+    {Quantum Algorithms for Regularized Least Squares (\href{https://quantum-journal.org/papers/q-2023-04-27-988/}{Paper})}{CQT CS Seminars}{Nov 2023}
+
+  \resumeTalkHeading
+    {Quantum Signal Processing and Applications to Linear Systems (\href{https://quantum-journal.org/papers/q-2023-04-27-988/}{Paper})}{Singapore QML Seminars}{Nov 2023}
+
+  \resumeTalkHeading
+    {Quantum Computing for Software Engineers}{Goldman Sachs, India Developers' Exchange}{Mar 2023}
+
+  \resumeTalkHeading
+  {Quantum Approximate Counting}
+  {IIIT Hyderabad Theory Group}
+  {Aug 2020}
+\par\vspace{1pt}
+{\footnotesize\itshape\noindent
+Started the Theory Reading Group's initiative ``Seminar Saturdays''
+with a this talk.\par}
+
+  \resumeSubHeadingListEnd
+
+
+\section{Awards and Honours}
+\vspace{8pt}
+\begin{itemize}
+    \myitem{National Quantum Scholarship Scheme (NQSS) award (National Quantum Office, Singapore)}{2024}
+    \myitem{Mitacs Globalink Undergraduate Research Fellowship}{2021}
+    \myitem{IIIT Hyderabad Dean's Merit List Award for Academic Performance (top 20\% of cohort)}{Spring 2021}
+    \myitem{IIIT Hyderabad Dean's Merit List Award for Academic Performance (top 20\% of cohort)}{Monsoon 2020}
+    \myitem{AICrowd DroneRL (Reinforcement Learning) Competition winner}{2020}
+    \myitem{Qualified JEE (Mains) (Among top 0.1\% candidates)}{2017}
+    \myitem{Qualified JEE (Advanced) (Among top 0.3\% candidates)}{2017}
+\end{itemize}
+
+\endgroup
+\end{document}

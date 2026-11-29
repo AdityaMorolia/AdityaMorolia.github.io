@@ -4,7 +4,7 @@ description         : >-
                       Hi, I'm Aditya Morolia.
 baseurl             : ""                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
 repository          : AdityaMorolia/AdityaMorolia.github.io     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
-resume_path         : /assets/documents/cv.pdf
+resume_path         : /_data/cv/cv.pdf
 
 ### Plugins ###
 plugins:
@@ -67,7 +67,15 @@ defaults:
       comments: false                                   # Set to true to enable disqus comments
 
 ### Exclude from processing ###
+# Jekyll 3 also matches literal path prefixes. The globs below allow the
+# exact directory and PDF names without including cv.tex or build logs.
+include:
+  - .htaccess
+  - "_dat[a]"
+  - "c[v]"
+  - "cv.pd[f]"
 exclude:
+  - "_data/*"
   - README.md
   - LICENSE
   - "*.log"
