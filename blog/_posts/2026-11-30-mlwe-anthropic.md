@@ -7,6 +7,8 @@ date: 2026-11-30
 updated: 2026-11-30
 ---
 
+Note: Currently WIP 
+
 Anthropic has just released a manuscript that contains a quantum algorithm for search Module-LWE
 on random instances over power-of-two cyclotomic rings, under conditions on the modulus and the
 error.
