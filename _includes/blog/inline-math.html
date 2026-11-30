@@ -1,0 +1,34 @@
+{%- assign filename = page.path | split: '/' | last -%}
+{%- capture source -%}{% include_relative {{ filename }} %}{%- endcapture -%}
+{%- if source contains '\(' or source contains '\[' -%}
+  {%- capture boundary %}
+---
+{% endcapture -%}
+  {%- assign body = source | split: boundary | shift | join: boundary -%}
+  {%- assign equations = '' | split: ',' -%}
+  {%- comment -%}Keep TeX opaque to Markdown, including its underscores and backslashes.{%- endcomment -%}
+  {%- assign openers = '\(,\[' | split: ',' -%}
+  {%- assign closers = '\),\]' | split: ',' -%}
+  {%- for opener in openers -%}
+    {%- assign closer = closers[forloop.index0] -%}
+    {%- assign parts = body | split: opener -%}
+    {%- for part in parts offset:1 -%}
+      {%- unless part contains closer -%}{%- continue -%}{%- endunless -%}
+      {%- assign tex = part | split: closer | first -%}
+      {%- if tex contains '`' -%}{%- continue -%}{%- endif -%}
+      {%- capture equation -%}{{ opener }}{{ tex }}{{ closer }}{%- endcapture -%}
+      {%- capture token -%}PostInlineTeX{{ equations.size }}End{%- endcapture -%}
+      {%- assign body = body | replace_first: equation, token -%}
+      {%- assign equations = equations | push: equation -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign html = body | markdownify -%}
+  {%- for equation in equations -%}
+    {%- capture token -%}PostInlineTeX{{ forloop.index0 }}End{%- endcapture -%}
+    {%- assign escaped = equation | escape -%}
+    {%- assign html = html | split: token | join: escaped -%}
+  {%- endfor -%}
+  {{- html -}}
+{%- else -%}
+  {{- content -}}
+{%- endif -%}

@@ -64,6 +64,7 @@ defaults:
       path: ""
       type: "posts"
     values:
+      regenerate: true # The post layout reads its own Markdown source.
       comments: false                                   # Set to true to enable disqus comments
 
 ### Exclude from processing ###

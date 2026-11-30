@@ -1,0 +1,29 @@
+.power-demo {
+  max-width: 600px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  color: #000;
+}
+
+.power-demo legend { font-size: 1em; font-weight: 600; }
+.power-demo figcaption { margin-top: .65em; }
+
+.power-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em;
+}
+
+.power-options label {
+  margin: 0;
+  padding: .1em .65em;
+  border: 2px solid transparent;
+  border-radius: 2em;
+  cursor: pointer;
+}
+
+.power-options input:checked + label { border-color: currentColor; }
+.power-options input:focus-visible + label { outline: 2px solid #9fc1ff; outline-offset: 2px; }
+.power-options svg { display: none; order: 1; width: 100%; height: auto; margin-top: .5em; }
+.power-options input:checked + label + svg { display: block; }
+

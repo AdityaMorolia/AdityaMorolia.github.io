@@ -23,6 +23,7 @@
 <script>
 MathJax = {
   tex: {
+    displayMath: {'[+]': [['[\n', '\n]']]}, // Markdown strips the backslashes on standalone \[ and \] lines.
     inlineMath: {'[+]': [['$', '$']]}
   },
   svg: {

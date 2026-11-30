@@ -1,0 +1,38 @@
+<figure class="power-demo">
+  <fieldset>
+    <legend>Multiplication by powers of <i>x</i></legend>
+    <div class="power-options">
+      {% assign powers = '1,x,x²,x³,x⁴' | split: ',' %}
+      {% assign coefficients = 'a₀,a₁,a₂,a₃' | split: ',' %}
+      {% assign colors = '#699aff,#40b5a5,#af87ff,#efa052' | split: ',' %}
+      {% for power in powers %}
+        {% assign j = forloop.index0 %}
+        <input class="sr-only" type="radio" name="power-of-x" id="power-x-{{ j }}" {% if j == 2 %}checked{% endif %}>
+        <label for="power-x-{{ j }}">{{ power }}</label>
+        {% assign result = '' %}
+        {% capture drawing %}
+          {% for column in (0..3) %}
+            {% assign source = column | plus: 4 | minus: j | modulo: 4 %}
+            {% assign from = source | times: 100 | plus: 50 %}
+            {% assign to = column | times: 100 | plus: 50 %}
+            {% capture value %}{% if column < j %}−{% endif %}{{ coefficients[source] }}{% endcapture %}
+            {% assign result = result | append: value | append: ' ' %}
+            <line x1="{{ from }}" y1="39" x2="{{ to }}" y2="83" stroke="{{ colors[source] }}" stroke-width="2"/>
+            <g fill="{{ colors[source] }}" fill-opacity=".20">
+              <rect x="{{ from | minus: 44 }}" y="2" width="88" height="35" rx="5"/>
+              <rect x="{{ to | minus: 44 }}" y="85" width="88" height="35" rx="5"/>
+            </g>
+            <text x="{{ from }}" y="25">{{ coefficients[source] }}</text>
+            <text x="{{ to }}" y="108">{{ value }}</text>
+          {% endfor %}
+        {% endcapture %}
+        <svg viewBox="0 0 400 122" fill="currentColor" text-anchor="middle" font-size="18"
+             role="img" aria-label="Multiplication by {{ power }} gives {{ result | strip }} in coefficient order.">{{ drawing }}</svg>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <figcaption class="text-center">
+    ‖<i>x</i><sup>j</sup><i>a</i>‖<sub>2</sub> = ‖<i>a</i>‖<sub>2</sub><br>
+    <small>Each coefficient that wraps around changes sign because <i>x</i><sup>4</sup> = −1.</small>
+  </figcaption>
+</figure>
