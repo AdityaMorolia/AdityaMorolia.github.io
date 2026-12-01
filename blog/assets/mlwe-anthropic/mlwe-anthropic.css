@@ -27,3 +27,4 @@
 .power-options svg { display: none; order: 1; width: 100%; height: auto; margin-top: .5em; }
 .power-options input:checked + label + svg { display: block; }
 
+.quotient-panels { margin-inline: -5%; }

@@ -376,48 +376,240 @@ ball of a fixed radius centered at $\vec 0$.
 If the determinant is large, (and the lattice is nice enough) then there are a few lattice
 points in this ball, and vice-versa.
 
-A lattice is called stable if $\operatorname{det}(\mathcal L) = 1$ and for every sub-lattice
-$L' \subseteq L$,  $\operatorname{det}(\mathcal L') \geq 1$.
-It basically says that the lattice should not contain unusually short sub-lattice directions.
+One was to capture "niceness" is to work with the normalized determinant: 
+\[
+\operatorname{nd}(L)=\det(L)^{1/r},
+\]
+where $r$ is the rank of the lattice.
 
-Stable lattice are really nice, and I have always thought they are under-represented in lattice
+Define
+\[
+\operatorname{nd}_{\min}(L)
+=
+\min_{\substack{W\subseteq L\\W\neq0}}
+\operatorname{nd}(W),
+\]
+
+where the minimum is over all non-zero sublattices, of any rank. Think of this as the smallest geometric mean of the lengths along a lattice sub-space; or a scale-invariant way of comparing determinants of sub-lattices of different ranks.
+
+A lattice is __semistable__[^semistable] if
+\[
+\operatorname{nd}_{\min}(L)=\operatorname{nd}(L).
+\]
+
+The condition basically says that the lattice should not contain unusually short sub-lattice directions.
+Stable lattice are really nice, and I have always thought that they are under-represented (along with Canonical Filtration) in lattice
 algorithms.[^rev-minkowski]
+
+We also define
+\[
+\operatorname{nd}_{\max}(L)
+=
+\max_{\substack{W\subsetneq L\\W\text{ saturated}}}
+\operatorname{nd}(L/W).
+\]
+
+Here, a saturated sublattice is one satisfying
+\[
+W=L\cap\operatorname{span}_{\mathbb R}(W),
+\]
+
+and \(L/W\) is geometrically identified with the orthogonal projection of \(L\) onto the complement of \(\operatorname{span}_{\mathbb R}(W)\).
+
+![In the integer lattice, W contains every second diagonal point. Gold rings mark the missing points, including (1,1). After saturation every integer point on the same diagonal is blue.](./assets/mlwe-anthropic/saturation.png){: .img-fluid .d-block .mx-auto width="550"}
+
+<br/>
+
+<figure class="text-center quotient-panels">
+  <div class="row no-gutters">
+    <div class="col-sm-4"><img class="img-fluid mb-2" width="277" src="./assets/mlwe-anthropic/stable-square.png" alt="A unit square in the stable lattice Z². Its normalized determinant and its minimum normalized determinant are both 1."></div>
+    <div class="col-sm-4"><img class="img-fluid mb-2" width="277" src="./assets/mlwe-anthropic/saturated-row.png" alt="A rectangle of width ½ and height 2 has area 1. The blue dots form W = ½ℤ × {0}. The arrow from spanℝ(W) points to the full horizontal line through them."></div>
+    <div class="col-sm-4"><img class="img-fluid mb-2" width="277" src="./assets/mlwe-anthropic/quotient-projection.png" alt="Each colored row is a coset of W and projects to one point on the vertical axis, at 2, 0, or −2. The quotient lattice has spacing 2."></div>
+  </div>
+</figure>
+
+
+Every Euclidean lattice has a unique [chain]() of saturated sublattices
+\[
+0=L_0\subsetneq L_1\subsetneq\cdots
+\subsetneq L_\ell=L
+\]
+
+such that:
+
+1. Every quotient \(L_i/L_{i-1}\) is semistable.
+
+2. The normalized determinants satisfy
+\[
+\operatorname{nd}(L_1) <\operatorname{nd}(L_2/L_1) <\cdots<
+\operatorname{nd}(L/L_{\ell-1}).
+\]
+
+As an example, consider
+\[
+L=\operatorname{diag}(1,1,4,10)\mathbb Z^4.
+\]
+
+Its canonical filtration is
+\[
+0\subsetneq
+\mathbb Ze_1+\mathbb Ze_2
+\subsetneq
+\mathbb Ze_1+\mathbb Ze_2+4\mathbb Ze_3
+\subsetneq L,
+\]
+
+and the successive normalized determinants are \(1,4,10\).
 
 #### Canonical Filtration of a Module Lattice
 
+It is __very important__ to the entire episode to note that the canonical filtration is a property of the lattice, and is basis independent. 
+In fact, let \[
+0=\Lambda_0\subsetneq\Lambda_1
+\subsetneq\cdots\subsetneq\Lambda_\ell=\Lambda
+\]
+
+be the canonical filtration of \(\Lambda\), and \(\zeta:\Lambda\to\Lambda\) be an isometry onto itself. Since isometries preserve ranks and determinants (volumes), we have that for any (sub-)lattice $L$, \[
+\operatorname{nd}(\zeta L)=\operatorname{nd}(L)
+\]
+
+and
+\[
+\operatorname{nd}_{\min}(\zeta L)
+=\operatorname{nd}_{\min}(L).
+\]
+
+Then, \[
+0=\zeta\Lambda_0\subsetneq\zeta\Lambda_1
+\subsetneq\cdots\subsetneq\zeta\Lambda_\ell=\Lambda
+\]
+
+is also a canonical filtration.
+By uniqueness of the filtration,
+\[
+\zeta\Lambda_i=\Lambda_i\quad\text{for every }i.
+\]
+
 The module structure imposes another structure on the sub-lattices of a module lattice.
-The canonical filtration is invariant under all lattice isometries.[^can-fil-invariant]
-
-If
+Suppose $\Lambda$ were a (module-)rank $k$ module-lattice over a ring $R$ of degree $n$. 
+Then, every sub-lattice of the canonical filtration is automatically an \(R\)-submodule.
+It follows that
 \[
-  0=L_0\subsetneq L_1\subsetneq\cdots\subsetneq L_\ell=L
+  \operatorname{rank}_{\mathbb Z}(\Lambda_i)\in
+  \{0,n,2n,\ldots,kn\},
 \]
+and $\ell \leq k$. An arbitrary lattice of rank \(kn\) may have \(kn\) different filtration terms, but a module lattice has at most \(k\).
 
-is the canonical filtration, then we necessarily have that $\zeta L_i=L_i.$
-But every \(\zeta\)-invariant rational subspace has dimension divisible by \(n\), by the
-irreducibility of \(x^n+1\).
-Consequently,
+Moreover, suppose \(\Lambda\) has module rank one.
+Then its only saturated \(R\)-submodules are $0$ and $\Lambda$. 
+Therefore, its canonical filtration must be
 \[
-  \operatorname{rank}_{\mathbb Z}(L_i)\in
-  \{0,n,2n,\ldots,kn\}.
+0\subsetneq\Lambda.
 \]
+So every rank-one module lattice is semistable.
 
 ---
 
 ### Anthropic's Results, Basically
 
-The paper gives a randomized classical algorithm for computing the exact canonical filtration of
-a $R$-module lattice of module rank $k$ that runs in time
+1. The paper gives a randomized classical algorithm for computing the exact canonical filtration of a module lattice of module rank $k$, over a ring of degree $n$ that runs in time
 
-$$
-  2^{O((k^2\log(2n)+k^4)^2)} \operatorname{poly}(\beta),
-$$
-where $\beta$ is the size of the input, using an oracle for discrete Gaussian sampling over the
-dual lattice.
+   $$
+     2^{O((k^2\log(2n)+k^4)^2)} \operatorname{poly}(\beta),
+   $$
 
-It than also gives a quasi-polynomial-time quantum algorithm for discrete Gaussian sampling on
-the duals of integral lattices, obtained using a new connection between lattice isometries and
-the hidden subgroup problem.
+   where $\beta$ is the size of the input, using an oracle for discrete Gaussian sampling over the
+   dual lattice. 
+2. It then also gives a quasi-polynomial-time quantum algorithm for discrete Gaussian sampling on the duals of integral lattices.
+
+All the cryptographic applications and consequences essentially follow from this one algorithm for computing the canonical filtration: they can reduce search Module-LWE to canonical filtration via BDD; and the low module rank and power-of-two cyclotomic structure is needed for this reduction only. 
+
+Of course, to me, the second algorithm is more interesting -- If you know me (well), you know that I have been chasing similar results for many months now. 
+
+So in the rest of this note, I will explain this result as I understand it. Maybe I will read / write more about the first result later. 
+
+---
+
+### Integral Lattices have Some Cool Symmetries 
+
+One of their key sub-routine in the discrete Gaussian sampling algorithm is an algorithm for finding unit vectors in an integral lattice (yes, integrality condition appears again). 
+
+A lattice $L$ is called integral if $\langle x, y \rangle \in \mathbb Z$ for all $x, y \in L$. 
+This is equivalent to saying that $B^\top B\in\mathbb Z^{D\times D}$ or $L\subseteq L^* $.
+One consequence is that \[
+x\in L \setminus \{0\}
+\implies
+\|x\|^2\in\mathbb Z_{>0},
+\]
+and therefore $\lambda_1(L)\geq1.$
+<!-- A lattice is called unimodular if $L=L^*.$ -->
+
+Let \(L\) be an integral lattice, and suppose \(u\in L\) is such that
+\[
+\|u\|=1.
+\]
+
+(It is a shortest non-zero vector.)
+Let \(u^\perp=\{y : \langle y,u\rangle=0\}\) be the hyperplane perpendicular to \(u\). Consider reflection through this hyperplane:
+\[
+h_u(x)=x-2\langle x,u\rangle u.
+\]
+Since \(L\) is integral, for every \(x\in L\),
+$
+\langle x,u\rangle\in\mathbb Z,
+$
+and therefore,
+$
+h_u(L)=L.
+$
+
+![On the square lattice, u = (1,0) points right. Its perpendicular space is the vertical gold mirror line through the origin. Reflection across this line maps the blue point (2,1) to the violet point (-2,1). Both are two horizontal steps from the mirror on the same row.](./assets/mlwe-anthropic/unit-vector-reflection.png){: .img-fluid .d-block .mx-auto width="510"}
+
+In fact, because \(u\in L\), we also have
+\[
+(h_u-I)L^*\subseteq2L.
+\]
+
+This is because 
+\[
+\forall y\in L^*,\qquad
+(h_u-I)y=-2\underbrace{\langle y,u\rangle}_{\in\mathbb Z}\,u\in 2L.
+\]
+
+Moreover, because $u$ is a primitive (unit) vector, we have an orthogonal decomposition _over the lattice_ \[
+x=\langle x,u\rangle u+
+\big(x-\langle x,u\rangle u\big),
+\]
+where notice that both terms are in the lattice. 
+
+Let $O(L)$ be the set of all isometries of $L$. Recall that reflection is an isometry, and \(h_u^2=I\).
+We want to study the following group, that essentially characterizes the unit vectors 
+\[
+H=\{h\in O(L):(h-I)L^*\subseteq2L\},
+\]
+
+They formulate searching for this group as a hidden subgroup problem, and solve it using Simon's algorithm (instantiating the oracle in Simon's problem using what they call a class state.)
+
+
+This is a beautiful idea. A machine thought of this. 
+
+#### Discrete Gaussian Sampling over Duals of Integral Lattices
+
+Their main result is as follows.
+Let \(L\) be an integral lattice of rank \(m\), i.e.,
+\[
+\langle x,y\rangle\in\mathbb Z
+\qquad\forall x,y\in L.
+\]
+They can sample from $D_{L^*,s,t}$
+in quantum time \(2^{O(\log^2m)}\operatorname{poly}(\beta)\), provided
+\[
+s\geq C\left(\sqrt m+\sqrt{\log(1/\varepsilon)}\right),
+\]
+where \(\varepsilon\) is the statistical error.
+
+
+![Each arrow means reduces to. For integral L and the widths in Theorem 1.4(c), discrete Gaussian sampling on the dual reduces via Regev's quantum step to decoding on L at distance less than one half. A variant of Kannan's embedding reduces decoding to finding norm-one vectors in an integral lattice J. Proposition 2.3 relates these vectors to rank-one summands recovered from the isometry subgroup H. Class states hide H, and Simon's algorithm on successive quotients recovers it. The full sampler runs in quasi-polynomial quantum time.](./assets/mlwe-anthropic/dual-gaussian-reductions.png){: .img-fluid .d-block .mx-auto width="540"}
 
 ---
 
@@ -433,10 +625,8 @@ the hidden subgroup problem.
 
 [^zeta-high-rank]: For $k > 1$, $\zeta$ acts coordinate-wise on each ring element.
 
-[^can-fil-invariant]:
-
 [^rev-minkowski]: They have extremely nice properties. For insteance, look at this really cool
-    paper: [A Reverse Minkowski Theorem](https://arxiv.org/abs/1611.05979)
+    paper: [A Reverse Minkowski Theorem](https://arxiv.org/abs/1611.05979). (This is where I first learned about this.)
 
 [^rlwe-example]: For instance, for $n = 4$, $a=a_0+a_1x+a_2x^2+a_3x^3,$
     and
@@ -454,3 +644,5 @@ the hidden subgroup problem.
 [^caveat-bt]: Technically we work with the matrix lifted to $R$ but who cares? 
 
 [^euc-lat]: I just mean that a lattice equipped with the $\ell_2$ metric.
+
+[^semistable]: Normalizing the lattice so that the determinant is $1$ will produce the stabel lattice. 
