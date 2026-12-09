@@ -565,6 +565,15 @@ $
 
 ![On the square lattice, u = (1,0) points right. Its perpendicular space is the vertical gold mirror line through the origin. Reflection across this line maps the blue point (2,1) to the violet point (-2,1). Both are two horizontal steps from the mirror on the same row.](./assets/mlwe-anthropic/unit-vector-reflection.png){: .img-fluid .d-block .mx-auto width="510"}
 
+Moreover, we have an orthogonal decomposition _over the lattice_ \[
+x=\langle x,u\rangle u+
+\big(x-\langle x,u\rangle u\big),
+\]
+where notice that both terms are in the lattice. 
+Recovering the symmetry $h_u$ will recover the unit vecot $u$, because \[
+\frac{I-h_u}{2}=uu^{\top}.
+\]
+
 In fact, because \(u\in L\), we also have
 \[
 (h_u-I)L^*\subseteq2L.
@@ -576,24 +585,116 @@ This is because
 (h_u-I)y=-2\underbrace{\langle y,u\rangle}_{\in\mathbb Z}\,u\in 2L.
 \]
 
-Moreover, because $u$ is a primitive (unit) vector, we have an orthogonal decomposition _over the lattice_ \[
-x=\langle x,u\rangle u+
-\big(x-\langle x,u\rangle u\big),
-\]
-where notice that both terms are in the lattice. 
-
-Let $O(L)$ be the set of all isometries of $L$. Recall that reflection is an isometry, and \(h_u^2=I\).
-We want to study the following group, that essentially characterizes the unit vectors 
+Let $\kappa \in \mathbb N$, and write \([g]_\kappa\) for the action of the linear map \(g\) on \(L^*/2^\kappa L\). Define the finite group
 \[
-H=\{h\in O(L):(h-I)L^*\subseteq2L\},
+\Gamma=\{[g]_\kappa : (g - I)(L^*)\subseteq 2L\},
+\]
+where $g : \operatorname{span}(L) \to \operatorname{span}(L)$ is a linear operator. 
+We want to recover its subgroup
+\[
+H=\{[h]_\kappa : [h]_\kappa \in \Gamma, h^\top h=I\}.
+\]
+This group essentially captures all the unit vectors in the lattice $L$, as we discussed just above. If we find this group, we can recover all the unit vectors of $L$. 
+This is a hidden subgroup problem, and the papers show that one can solve it using Simon's algorithm.
+This is a beautiful idea, and a machine came up with this. 
+
+---
+
+### The Quantum Subroutine
+
+
+#### The Class State 
+
+The quantum part of the paper starts with the only thing we know how to do quantumly over lattices (since at least Regev, AFAIK): prepare a superposition of discrete Gaussian samples. 
+Suppose $B_0$ is some basis of the lattice $J^*$ of rank $r$ and you have a bunch of discrete Gaussian samples \[ Y = (y_1, y_2, \ldots y_\nu), \]
+such that $Y = B_0 A$ where $A \in \mathbb Z^{r \times \nu}$ are the coordinates. 
+There exists a $U \in GL_r(\mathbb Z)$ such that \[ T = UA, \] where $T = \operatorname{HNF}(A)$ is the Hermite normal form of $A$. Then, \[ Y = B_0 A = \underbrace{B_0 U^{-1}}_{=: B} T = BT, \]
+where since $U$ is unimodular, $B$ is a basis. 
+
+Suppose we had started with some other basis $B_0' = B_0 V$, where $V \in GL_r(\mathbb Z)$ is unimodular. Then the new coordinates would be $A' = V^{-1}A$. But, 
+\[ \operatorname{HNF}(A) = \operatorname{HNF}(A') = T. \]
+Thus, $Y = BT$ is a canonical decomposition, independent of the basis one starts from! 
+This will probably have many other applications. 
+
+The algorithm starts by taking superposition of discrete Gaussian samples in a ball, 
+\[
+\left(\sum_{y\in J^*}
+e^{-\pi\|y\|^2/(2s^2)}|y\rangle\right)^{\otimes \nu},
+\]
+chooses a $\kappa \in \mathbb N$, and computes (coherently) the HNF (of the coefficients) as above to get the state (proportional to)
+
+\[
+|\Theta\rangle = \sum_{B,T}
+f(B,T)
+\left|
+B\bmod 2^\kappa J,
+B^{\mathsf T}B,
+T
+\right\rangle,
+\]
+where \[
+f(B,T)=
+\exp\left(-\frac{\pi\|BT\|_F^2}{2s^2}\right),
+\]
+the second term is the Gram matrix of the lattice, and $T$ is the HNF. 
+This is what they call the *class state*. 
+The Gram matrix exists here to "mark" or distinguish transformations in $\Gamma$ that are also in $H$ (they are isometries). (Recall that we actually want to recover a particular subgroup of $\Gamma$ corresponding to reflections about the unit vectors.)
+This state is interesting because some quantum operations (corresponding to $H$) leave the state unchanged, while the other elements of $\Gamma$ don't. (Of course I mean the classical operations leave the basis state unchanged; we will turn this into a unitary that can be applied coherently.)
+
+#### Group Actions on Class States
+
+Let $U_g$ be the unitary corresponding to $g \in \Gamma$ acting on the basis state (the first register of the class state) accordingly. 
+Suppose $h \in H$ and consider the action of $U_h$ on the basis state corresponding to $(B, T)$. We have that 
+
+1. $(hB)T = h(BT)$ and $h$ is an isometry; therefore $f((hB), T) = f(B, T)$
+2. Since $h$ is an isometry, $B^\top h^\top h B = B^\top B$.
+3. Since $H$ is a group, $B \mapsto hB$ is a bijection on the bases of $J^*$. 
+Thus \(U_h\) sends the basis state corresponding to $(B, T)$ to the \((hB,T)\) state, with the right amplitude, and \[ U_h \ket{\Theta} = \ket{\Theta}. \]
+
+Moreover, writing \([B]=B\bmod 2^\kappa J\), if there is a $g \in \Gamma$ such that \[ \braket{\Theta \mid g[B], B^\top B, T} \neq 0, \]
+then there exists a $B'$ such that $[B']=g[B]$ and $(B')^\top B'=B^\top B,$ which makes $g$ an isometry and thus $g \in H$. 
+
+So, consider $U_{g},~U_{g'}$ for $g, g' \in H$. We have that, 
+
+\[ \braket{U_g \Theta \mid U_{g'} \Theta} = \braket{\Theta \mid U_{g^{-1}g'} \mid \Theta} = \begin{cases}
+1,&g^{-1}g'\in H,\\
+0,&g^{-1}g'\notin H.
+\end{cases}. \]
+
+This gives us an instance of the hidden subgroup problem over group actions on quantum states. 
+
+#### Hidden Subgroup Problem
+
+Recall the hidden subgroup problem: given a finite group \(G\) and a function \(f\) satisfying
+\[
+f(g)=f(g')
+\iff
+gH=g'H,
+\]
+find the hidden subgroup \(H\).
+
+We define \[ f(g) = U_g \ket{\Theta}, \]
+and with the previous section, this gives the right structure. 
+
+
+#### The Choice of $\Gamma$
+
+The improtant property is that $\Gamma$ is a $2$-group: it has $2^j$ elements for some $j \in \mathbb N$. 
+As an example, take \(L=\mathbb Z^n\). Then
+\[
+\Gamma=\{I+2X\bmod 2^\kappa:
+X\in\mathbb Z^{n\times n}\}.
 \]
 
-They formulate searching for this group as a hidden subgroup problem, and solve it using Simon's algorithm (instantiating the oracle in Simon's problem using what they call a class state.)
+Each entry of \(X\) has \(2^{\kappa-1}\) possible values. There are \(n^2\) entries. Hence, \(|\Gamma|=2^{(\kappa-1)n^2}.\)
 
 
-This is a beautiful idea. A machine thought of this. 
 
-#### Discrete Gaussian Sampling over Duals of Integral Lattices
+
+
+---
+
+### Discrete Gaussian Sampling over Duals of Integral Lattices
 
 Their main result is as follows.
 Let \(L\) be an integral lattice of rank \(m\), i.e.,
