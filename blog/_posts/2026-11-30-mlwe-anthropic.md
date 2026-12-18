@@ -621,7 +621,7 @@ The algorithm starts by taking superposition of discrete Gaussian samples in a b
 \left(\sum_{y\in J^*}
 e^{-\pi\|y\|^2/(2s^2)}|y\rangle\right)^{\otimes \nu},
 \]
-chooses a $\kappa \in \mathbb N$, and computes (coherently) the HNF (of the coefficients) as above to get the state (proportional to)
+chooses a $\kappa \in \mathbb N$, and computes (coherently) the HNF (of the coefficients) as above to get the state (proportional to)[^uncompute-caveat]
 
 \[
 |\Theta\rangle = \sum_{B,T}
@@ -649,7 +649,7 @@ Suppose $h \in H$ and consider the action of $U_h$ on the basis state correspond
 1. $(hB)T = h(BT)$ and $h$ is an isometry; therefore $f((hB), T) = f(B, T)$
 2. Since $h$ is an isometry, $B^\top h^\top h B = B^\top B$.
 3. Since $H$ is a group, $B \mapsto hB$ is a bijection on the bases of $J^*$. 
-Thus \(U_h\) sends the basis state corresponding to $(B, T)$ to the \((hB,T)\) state, with the right amplitude, and \[ U_h \ket{\Theta} = \ket{\Theta}. \]
+Thus \(U_h\) sends the basis state corresponding to $(B, T)$ to the \((hB,T)\) state, with the right amplitude, and[^stabilizer-note] \[ U_h \ket{\Theta} = \ket{\Theta}. \]
 
 Moreover, writing \([B]=B\bmod 2^\kappa J\), if there is a $g \in \Gamma$ such that \[ \braket{\Theta \mid g[B], B^\top B, T} \neq 0, \]
 then there exists a $B'$ such that $[B']=g[B]$ and $(B')^\top B'=B^\top B,$ which makes $g$ an isometry and thus $g \in H$. 
@@ -747,3 +747,7 @@ where \(\varepsilon\) is the statistical error.
 [^euc-lat]: I just mean that a lattice equipped with the $\ell_2$ metric.
 
 [^semistable]: Normalizing the lattice so that the determinant is $1$ will produce the stabel lattice. 
+
+[^uncompute-caveat]: We also want to uncompute the original integer coordinates $A$ that we started with. This is non-trivial and I have not gotten to that part yet. I can't stress this enough: Claude's idea is brilliant! It does the $\bmod \kappa L$ business to make the group actions finite, and deals with the mess that this makes of the state preparation routine independently. 
+
+[^stabalizer-note]: $H$ is the stabalizer of $\ket{\Theta}$.
